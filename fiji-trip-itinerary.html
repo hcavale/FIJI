@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fiji Trip · Dec 2026 · Kashyap Family</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ocean:#0a4f6e; --lagoon:#1a8fa0; --sand:#f5ead8; --coral:#e05c3a;
+  --palm:#2d6e4e; --sky:#d4eef7; --white:#fefcf8; --ink:#1a1a2e;
+  --muted:#6b7280; --gold:#c9943a; --border:#e5e7eb; --warn:#f59e0b;
+  --danger:#dc2626;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--white);color:var(--ink);overflow-x:hidden}
+
+/* NAV */
+.nav{position:fixed;top:0;left:0;right:0;z-index:300;background:rgba(6,42,61,.95);backdrop-filter:blur(14px);height:52px;display:flex;align-items:center;padding:0 20px;gap:0;justify-content:space-between}
+.nav-logo{font-family:'Playfair Display',serif;color:#7be0d8;font-size:15px;white-space:nowrap}
+.nav-links{display:flex;gap:16px;overflow-x:auto}
+.nav-links a{color:rgba(255,255,255,.6);font-size:11.5px;text-decoration:none;letter-spacing:.05em;white-space:nowrap;transition:color .2s}
+.nav-links a:hover{color:#fff}
+@media(max-width:600px){.nav-links{display:none}}
+
+/* HERO */
+.hero{min-height:100vh;background:linear-gradient(170deg,#041e2e 0%,#0a4f6e 45%,#1a8fa0 75%,#2bbdba 100%);position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:80px 24px 60px;overflow:hidden}
+.hero-ocean{position:absolute;bottom:0;left:0;right:0;height:120px;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 1440 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0,60 C240,100 480,20 720,60 C960,100 1200,20 1440,60 L1440,120 L0,120Z' fill='rgba(254,252,248,0.08)'/%3E%3Cpath d='M0,80 C360,40 720,100 1080,60 C1260,40 1350,70 1440,80 L1440,120 L0,120Z' fill='rgba(254,252,248,0.05)'/%3E%3C/svg%3E") no-repeat bottom;background-size:cover}
+.hero-stars{position:absolute;top:0;left:0;right:0;bottom:0;background-image:radial-gradient(circle,rgba(255,255,255,.25) 1px,transparent 1px);background-size:60px 60px;opacity:.25;pointer-events:none}
+.hero-eyebrow{font-size:10.5px;letter-spacing:.35em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-bottom:16px}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(42px,9vw,88px);color:#fff;line-height:1.0;margin-bottom:10px;font-weight:600}
+.hero h1 em{font-style:italic;color:#ffd9a0}
+.hero-dates{font-size:clamp(15px,2.5vw,22px);color:rgba(255,255,255,.8);font-weight:300;margin-bottom:28px;letter-spacing:.04em}
+.hero-pills{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:700px;margin-bottom:20px}
+.hpill{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:30px;padding:7px 14px;font-size:12px;color:#fff;backdrop-filter:blur(4px)}
+.hpill b{color:#ffd9a0}
+.cost-bar{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin-top:10px}
+.cost-item{background:rgba(255,255,255,.08);border-radius:14px;padding:13px 18px;text-align:center;border:1px solid rgba(255,255,255,.15)}
+.cost-item .ci-val{font-family:'Playfair Display',serif;font-size:22px;color:#fff;font-weight:600}
+.cost-item .ci-lbl{font-size:10.5px;color:rgba(255,255,255,.6);letter-spacing:.07em;text-transform:uppercase;margin-top:2px}
+.scroll-cue{position:absolute;bottom:28px;color:rgba(255,255,255,.5);font-size:10.5px;letter-spacing:.2em;animation:bob 2.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+
+/* SECTIONS */
+.section{max-width:1100px;margin:0 auto;padding:60px 24px}
+.section-eyebrow{font-size:10.5px;letter-spacing:.25em;text-transform:uppercase;color:var(--lagoon);font-weight:600;margin-bottom:6px}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(24px,4vw,38px);color:var(--ocean);margin-bottom:8px;line-height:1.1}
+.section-lead{font-size:14.5px;color:var(--muted);line-height:1.65;max-width:680px;margin-bottom:28px}
+.bg-teal{background:linear-gradient(180deg,#f0f9fb,#fefcf8);border-radius:24px}
+.bg-sand{background:linear-gradient(180deg,#fdf7ef,#fefcf8);border-radius:24px}
+
+/* PROPERTY CARDS */
+.prop-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px;margin-bottom:30px}
+.prop-card{border-radius:20px;overflow:hidden;border:1px solid var(--border);background:#fff;box-shadow:0 6px 24px rgba(10,79,110,.09);transition:transform .3s,box-shadow .3s}
+.prop-card:hover{transform:translateY(-5px);box-shadow:0 14px 36px rgba(10,79,110,.15)}
+.prop-img{height:220px;position:relative;overflow:hidden}
+.prop-img-inner{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.prop-card:hover .prop-img-inner{transform:scale(1.05)}
+.prop-img-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(6,42,61,.72) 0%,transparent 55%)}
+.prop-img-badge{position:absolute;top:14px;left:14px;background:var(--gold);color:#fff;font-size:10.5px;font-weight:600;padding:4px 11px;border-radius:20px;letter-spacing:.04em}
+.prop-img-conf{position:absolute;bottom:12px;left:14px;right:14px;color:#fff}
+.prop-img-conf h3{font-family:'Playfair Display',serif;font-size:19px;line-height:1.2;margin-bottom:3px}
+.prop-img-conf small{font-size:11px;opacity:.82}
+.prop-body{padding:16px 18px}
+.prop-detail-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.pdr{background:var(--sky);border-radius:8px;padding:6px 10px;font-size:11.5px}
+.pdr b{color:var(--ocean);font-weight:600}
+.room-chip{display:inline-block;background:#eef4f6;border-radius:10px;padding:8px 12px;font-size:11.5px;color:var(--ink);margin-bottom:6px;line-height:1.45;border-left:3px solid var(--lagoon)}
+.cost-tag{font-size:15px;font-weight:600;color:var(--ocean);font-family:'Playfair Display',serif}
+.conf-small{font-size:10.5px;color:var(--muted);margin-top:3px;font-family:monospace;letter-spacing:.04em}
+.prop-links{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.prop-link-btn{font-size:11.5px;color:var(--lagoon);text-decoration:none;border:1px solid var(--lagoon);border-radius:8px;padding:5px 12px;transition:all .2s;font-weight:500}
+.prop-link-btn:hover{background:var(--lagoon);color:#fff}
+
+/* FLIGHT CARDS */
+.flight-row{background:#fff;border:1px solid var(--border);border-radius:14px;padding:14px 16px;margin-bottom:10px;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;transition:box-shadow .2s}
+.flight-row:hover{box-shadow:0 6px 18px rgba(10,79,110,.1)}
+.airline-logo{font-size:22px;width:36px;text-align:center}
+.flight-main{flex:1}
+.flight-route{font-weight:600;font-size:14px;color:var(--ocean);margin-bottom:2px}
+.flight-detail{font-size:11.5px;color:var(--muted);line-height:1.4}
+.flight-right{text-align:right}
+.flight-conf{font-size:10px;font-family:monospace;background:var(--sky);border-radius:6px;padding:4px 8px;letter-spacing:.05em;color:var(--ocean);font-weight:600}
+.flight-time{font-size:11.5px;color:var(--muted);margin-top:4px}
+.flight-group{margin-bottom:22px}
+.flight-group-head{font-size:11.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--lagoon);margin-bottom:10px;padding-left:4px;border-left:3px solid var(--lagoon)}
+.connection-note{font-size:11px;color:var(--gold);background:#fdf8ec;border:1px solid #f0e0a2;border-radius:8px;padding:8px 12px;margin:6px 0;display:flex;align-items:center;gap:6px}
+
+/* TIMELINE / ITINERARY */
+.timeline{position:relative;padding-left:40px}
+.timeline::before{content:'';position:absolute;left:14px;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--lagoon),var(--sand))}
+.t-day{position:relative;margin-bottom:28px}
+.t-day::before{content:'';position:absolute;left:-33px;top:20px;width:14px;height:14px;border-radius:50%;background:var(--lagoon);border:3px solid #fff;box-shadow:0 0 0 2px var(--lagoon)}
+.t-day.confirmed::before{background:var(--palm)}
+.t-day.gap::before{background:var(--warn);border-color:#fff;box-shadow:0 0 0 2px var(--warn)}
+.t-day.christmas::before{background:var(--coral)}
+.t-card{background:#fff;border:1px solid var(--border);border-radius:16px;padding:16px 18px;transition:box-shadow .25s}
+.t-card:hover{box-shadow:0 8px 24px rgba(10,79,110,.1)}
+.t-card.confirmed{border-left:3px solid var(--palm)}
+.t-card.gap{border-left:3px solid var(--warn);background:#fffdf6}
+.t-card.christmas{border-left:3px solid var(--coral)}
+.t-date{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--lagoon);font-weight:600;margin-bottom:4px}
+.t-title{font-family:'Playfair Display',serif;font-size:20px;color:var(--ocean);margin-bottom:8px;line-height:1.2}
+.t-title-xmas{color:var(--coral)}
+.t-items{list-style:none;display:flex;flex-direction:column;gap:6px}
+.t-item{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:#444;line-height:1.5}
+.t-item .ti-time{color:var(--lagoon);font-weight:600;font-size:12px;min-width:50px;padding-top:1px;font-family:monospace}
+.t-item .ti-text{flex:1}
+.t-item.conf .ti-time{color:var(--palm)}
+.t-item.warn .ti-time{color:var(--warn)}
+.t-item.suggest .ti-time{color:var(--gold)}
+.status-dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;vertical-align:middle}
+.dot-conf{background:var(--palm)}.dot-warn{background:var(--warn)}.dot-suggest{background:var(--gold)}
+.t-conf{font-size:10px;font-family:monospace;background:var(--sky);border-radius:5px;padding:2px 7px;color:var(--ocean);font-weight:600;margin-left:6px}
+.special-request{font-size:11px;background:#fdf8ec;border:1px solid #f0e0a2;border-radius:6px;padding:5px 9px;margin-top:6px;color:#92650a;display:inline-flex;align-items:center;gap:5px}
+.gap-list{list-style:none;display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.gap-item{font-size:12.5px;color:#7c5a00;background:#fdf8ec;border:1px solid #f0e0a2;border-radius:8px;padding:8px 12px;display:flex;align-items:flex-start;gap:8px}
+.gap-item::before{content:'⚠️';flex-shrink:0}
+.suggest-item{font-size:12.5px;color:var(--palm);background:#f3faf6;border:1px solid #b8ddc8;border-radius:8px;padding:8px 12px;display:flex;align-items:flex-start;gap:8px}
+.suggest-item::before{content:'💡';flex-shrink:0}
+
+/* TOTALS */
+.cost-table{width:100%;border-collapse:collapse;font-size:13.5px}
+.cost-table th{background:var(--ocean);color:#fff;padding:10px 14px;text-align:left;font-weight:500;font-size:12px;letter-spacing:.04em}
+.cost-table td{padding:10px 14px;border-bottom:1px solid var(--border)}
+.cost-table tr:nth-child(even) td{background:#f7fafb}
+.cost-table tr.total td{background:var(--sky);font-weight:600;font-family:'Playfair Display',serif;font-size:16px;color:var(--ocean)}
+.cost-table .conf-mono{font-family:monospace;font-size:11px;color:var(--muted)}
+
+/* LUGGAGE NOTE */
+.alert-box{border-radius:14px;padding:16px 20px;margin-bottom:16px;font-size:13px;line-height:1.6}
+.alert-box.warn{background:#fef3c7;border:1px solid var(--warn);color:#7c5a00}
+.alert-box.info{background:#e0f4f7;border:1px solid var(--lagoon);color:#084953}
+.alert-box.tip{background:#f0fdf4;border:1px solid #86efac;color:#166534}
+.alert-box b{font-weight:600}
+
+/* CONTACTS */
+.contacts-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.contact-card{background:#fff;border:1px solid var(--border);border-radius:14px;padding:15px 17px}
+.contact-card .cn{font-weight:600;font-size:13.5px;color:var(--ocean);margin-bottom:3px}
+.contact-card .cd{font-size:12px;color:var(--muted);line-height:1.55}
+.contact-card a{color:var(--lagoon);text-decoration:none;font-size:12px}
+.contact-card a:hover{text-decoration:underline}
+
+/* LEGEND */
+.legend{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:20px;font-size:12px}
+.leg-item{display:flex;align-items:center;gap:6px;color:var(--muted)}
+.leg-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+
+/* PHOTO STRIP */
+.photo-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;border-radius:16px;overflow:hidden;margin-top:18px}
+.photo-strip-item{height:160px;position:relative;overflow:hidden}
+.photo-strip-item img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.photo-strip-item:hover img{transform:scale(1.08)}
+.photo-strip-item .ph-label{position:absolute;bottom:8px;left:8px;right:8px;font-size:10.5px;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.6);font-weight:500}
+@media(max-width:600px){.photo-strip{grid-template-columns:1fr 1fr}}
+
+footer{background:#062a3d;color:rgba(255,255,255,.55);text-align:center;padding:28px 24px;font-size:12px;line-height:1.8}
+
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .65s ease,transform .65s ease}
+.reveal.visible{opacity:1;transform:none}
+@media(max-width:640px){.flight-row{grid-template-columns:auto 1fr;}.flight-right{display:none}}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-logo">🌺 Fiji Dec 2026</div>
+  <div class="nav-links">
+    <a href="#bookings">Bookings</a>
+    <a href="#flights">Flights</a>
+    <a href="#itinerary">Itinerary</a>
+    <a href="#gaps">Gaps & Tips</a>
+    <a href="#costs">Costs</a>
+    <a href="#contacts">Contacts</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-stars"></div>
+  <div class="hero-eyebrow">Kashyap Family · Confirmed Trip</div>
+  <h1>Fiji, <em>it's booked.</em></h1>
+  <div class="hero-dates">December 20 – 29, 2026 · 10 days · Nadi → Momi Bay → Taveuni</div>
+  <div class="hero-pills">
+    <div class="hpill">👥 <b>5 travelers</b> · 4 adults + teen</div>
+    <div class="hpill">✈️ <b>SEA → LAX → NAN → TVU</b></div>
+    <div class="hpill">🏨 <b>2 properties</b> booked</div>
+    <div class="hpill">🌊 Overwater Bure at Momi Bay</div>
+    <div class="hpill">🌺 Luxury Villa at Taveuni</div>
+    <div class="hpill">📅 <b>Dec 24–25</b> Christmas in Fiji 🎄</div>
+  </div>
+  <div class="cost-bar">
+    <div class="cost-item"><div class="ci-val">$16,924</div><div class="ci-lbl">Confirmed spend</div></div>
+    <div class="cost-item"><div class="ci-val">7</div><div class="ci-lbl">Nights booked</div></div>
+    <div class="cost-item"><div class="ci-val">5</div><div class="ci-lbl">Flight segments</div></div>
+    <div class="cost-item"><div class="ci-val">4</div><div class="ci-lbl">Items still to book</div></div>
+  </div>
+  <div class="scroll-cue">SCROLL ↓</div>
+  <div class="hero-ocean"></div>
+</header>
+
+<!-- PROPERTY SHOWCASE -->
+<section class="section" id="bookings">
+  <div class="reveal">
+    <div class="section-eyebrow">Confirmed Hotels</div>
+    <h2 class="section-title">Your two properties</h2>
+    <p class="section-lead">Booked via American Express Travel. Details and confirmation numbers exactly as they appear in your inbox.</p>
+  </div>
+
+  <div class="prop-grid">
+    <!-- MOMI BAY -->
+    <div class="prop-card reveal">
+      <div class="prop-img">
+        <img class="prop-img-inner"
+          src="https://cache.marriott.com/is/image/marriotts7/nanmc-overwater-bure-50028:Feature-Hor"
+          onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&q=80'"
+          alt="Fiji Marriott Resort Momi Bay Overwater Bure" loading="lazy">
+        <div class="prop-img-overlay"></div>
+        <div class="prop-img-badge">✓ CONFIRMED · Dec 22–24</div>
+        <div class="prop-img-conf">
+          <h3>Fiji Marriott Resort Momi Bay</h3>
+          <small>Momi Bay, Viti Levu · 5★ · Bonvoy</small>
+        </div>
+      </div>
+      <div class="prop-body">
+        <div class="prop-detail-row">
+          <div class="pdr">📅 <b>Dec 22 – 24</b> (2 nights)</div>
+          <div class="pdr">⏰ Check-in 3:00 PM</div>
+          <div class="pdr">⏰ Check-out 11:00 AM</div>
+        </div>
+        <div style="margin-bottom:10px">
+          <div class="room-chip">🌊 <b>Room 1 — Over Water Bure</b>, 1 King · Adults only · Lagoon access · Balcony<br><span class="conf-small">Conf: 7ABE06F9 · 2 guests (adults)</span></div>
+          <div class="room-chip">🛏️ <b>Room 2 — Lagoon View</b>, 2 Double Beds · Balcony<br><span class="conf-small">Conf: 9093134113790 · 4 guests (incl. teen)</span></div>
+        </div>
+        <div class="special-request">⭐ Special request: early check-in (landing 6am) · airport transfers for Room 2</div>
+        <div class="cost-tag" style="margin-top:12px">Total: $2,964.95</div>
+        <div class="conf-small">Trip #ZO-AX1053-64476 (OWB) + ZO-AX1055-35679 · Amex Travel</div>
+        <div class="prop-links">
+          <a href="https://www.marriott.com/en-us/hotels/nanmc-fiji-marriott-resort-momi-bay/overview/" target="_blank" rel="noopener" class="prop-link-btn">Resort site ↗</a>
+          <a href="https://www.marriott.com/en-us/hotels/nanmc-fiji-marriott-resort-momi-bay/rooms/" target="_blank" rel="noopener" class="prop-link-btn">Rooms ↗</a>
+          <a href="https://www.marriott.com/en-us/hotels/nanmc-fiji-marriott-resort-momi-bay/experiences/" target="_blank" rel="noopener" class="prop-link-btn">Activities ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAVEUNI -->
+    <div class="prop-card reveal">
+      <div class="prop-img">
+        <img class="prop-img-inner"
+          src="https://www.taveuniislandresort.com/wp-content/uploads/2023/02/taveuni-island-resort.jpg"
+          onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1559827291-72ee739d0d9a?w=800&q=80'"
+          alt="Taveuni Island Resort Oceanfront Villa" loading="lazy">
+        <div class="prop-img-overlay"></div>
+        <div class="prop-img-badge">✓ CONFIRMED · Dec 24–29</div>
+        <div class="prop-img-conf">
+          <h3>Taveuni Island Resort &amp; Spa</h3>
+          <small>Matei, Taveuni Island East · 5★ · Boutique</small>
+        </div>
+      </div>
+      <div class="prop-body">
+        <div class="prop-detail-row">
+          <div class="pdr">📅 <b>Dec 24 – 29</b> (5 nights)</div>
+          <div class="pdr">⏰ Check-in 2:00 PM</div>
+          <div class="pdr">⏰ Check-out 11:00 AM</div>
+        </div>
+        <div style="margin-bottom:10px">
+          <div class="room-chip">🌊 <b>Room 1 — Luxury Villa, Oceanfront</b><br><span class="conf-small">2 guests · Main Road, Matei</span></div>
+          <div class="room-chip">🌊 <b>Room 2 — Luxury Villa, Oceanfront</b><br><span class="conf-small">2 guests · 14-year-old <b style="color:var(--palm)">confirmed ✓</b> by Storm Goulding (FOM)</span></div>
+        </div>
+        <div class="special-request">⭐ Airport transfers requested · Contact: fom@taveuniislandresort.com · Ph: 9232000</div>
+        <div class="cost-tag" style="margin-top:12px">Total: $6,914.50</div>
+        <div class="conf-small">Trip #ZO-AX1055-35517 · Hotel Conf: 9093134012748 · Amex Travel</div>
+        <div class="prop-links">
+          <a href="https://www.taveuniislandresort.com/" target="_blank" rel="noopener" class="prop-link-btn">Resort site ↗</a>
+          <a href="mailto:fom@taveuniislandresort.com" class="prop-link-btn">Email resort ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- photo strip -->
+  <div class="photo-strip reveal">
+    <div class="photo-strip-item">
+      <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&q=80" alt="Overwater bure ocean view" loading="lazy" onerror="this.style.background='linear-gradient(135deg,#1a8fa0,#0a4f6e)';this.style.display='block'">
+      <div class="ph-label">Overwater bure · Momi Bay</div>
+    </div>
+    <div class="photo-strip-item">
+      <img src="https://images.unsplash.com/photo-1559827291-72ee739d0d9a?w=600&q=80" alt="Tropical oceanfront villa" loading="lazy" onerror="this.style.background='linear-gradient(135deg,#2d6e4e,#1a8fa0)'">
+      <div class="ph-label">Oceanfront villa · Taveuni</div>
+    </div>
+    <div class="photo-strip-item">
+      <img src="https://images.unsplash.com/photo-1582967788606-a171c1080cb0?w=600&q=80" alt="Fiji Rainbow Reef coral snorkeling" loading="lazy" onerror="this.style.background='linear-gradient(135deg,#0a4f6e,#2bbdba)'">
+      <div class="ph-label">Rainbow Reef · Taveuni snorkeling</div>
+    </div>
+  </div>
+</section>
+
+<!-- FLIGHTS -->
+<section class="section bg-teal" id="flights">
+  <div class="reveal">
+    <div class="section-eyebrow">Confirmed Flights</div>
+    <h2 class="section-title">All five segments</h2>
+    <p class="section-lead">All flights booked via American Express Travel. Note the Taveuni leg uses a small turboprop (Fiji Link / DHC-4 Caribou) — strict luggage limits apply. See the Gaps & Tips section.</p>
+  </div>
+
+  <div class="flight-group reveal">
+    <div class="flight-group-head">✈ OUTBOUND · Sunday Dec 20, 2026</div>
+    <div class="flight-row">
+      <div class="airline-logo">✈️</div>
+      <div class="flight-main">
+        <div class="flight-route">SEA → LAX &nbsp;<span style="font-weight:300;font-size:12px;color:var(--muted)">Seattle-Tacoma → Los Angeles</span></div>
+        <div class="flight-detail">Delta DL 2830 · Boeing 737-800 · Economy · Non-Stop · 2h 41m<br>Travelers: Krishna · Vibha · Navya<br><small style="color:var(--gold)">Neha joins at LAX separately</small></div>
+      </div>
+      <div class="flight-right">
+        <div class="flight-conf">JMVGHU</div>
+        <div class="flight-time">Dep 2:30 PM · Arr 5:11 PM</div>
+      </div>
+    </div>
+    <div class="connection-note">⏳ ~5h layover at LAX · Amex Platinum → Global Lounge Collection access (1,400+ lounges)</div>
+    <div class="flight-row">
+      <div class="airline-logo">🛫</div>
+      <div class="flight-main">
+        <div class="flight-route">LAX → NAN &nbsp;<span style="font-weight:300;font-size:12px;color:var(--muted)">Los Angeles → Nadi</span></div>
+        <div class="flight-detail">Fiji Airways FJ 811 · Airbus A350-900 · Economy · Non-Stop · 11h 25m<br>Travelers: Krishna · Vibha · Navya (BT86OL) + Neha (BTJ39U)</div>
+      </div>
+      <div class="flight-right">
+        <div class="flight-conf">BT86OL / BTJ39U</div>
+        <div class="flight-time">Dep 10:35 PM · Arr 6:00 AM+2</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="flight-group reveal">
+    <div class="flight-group-head">🌴 TAVEUNI LEG · Thursday Dec 24, 2026</div>
+    <div class="flight-row">
+      <div class="airline-logo">🛩️</div>
+      <div class="flight-main">
+        <div class="flight-route">NAN → TVU &nbsp;<span style="font-weight:300;font-size:12px;color:var(--muted)">Nadi → Matei, Taveuni</span></div>
+        <div class="flight-detail">Fiji Airways FJ 127 · Fiji Link · De Havilland DHC-4 Caribou · Economy · Non-Stop · 1h 20m<br>Travelers: Krishna · Vibha · Neha · Navya (all 4 adults) + teen<br><b style="color:var(--coral)">Small turboprop — 10 kg luggage limit per person</b></div>
+      </div>
+      <div class="flight-right">
+        <div class="flight-conf">C7QWUP</div>
+        <div class="flight-time">Dep 2:10 PM · Arr 3:30 PM</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="flight-group reveal">
+    <div class="flight-group-head">🏠 RETURN · Tuesday Dec 29, 2026</div>
+    <div class="flight-row">
+      <div class="airline-logo">🛩️</div>
+      <div class="flight-main">
+        <div class="flight-route">TVU → NAN &nbsp;<span style="font-weight:300;font-size:12px;color:var(--muted)">Matei, Taveuni → Nadi</span></div>
+        <div class="flight-detail">Fiji Airways FJ 128 · Fiji Link · DHC-4 Caribou · Economy · Non-Stop · 1h 20m<br>Travelers: all 4 adults + teen</div>
+      </div>
+      <div class="flight-right">
+        <div class="flight-conf">C7QWUP</div>
+        <div class="flight-time">Dep 3:55 PM · Arr 5:15 PM</div>
+      </div>
+    </div>
+    <div class="connection-note">⏳ ~4h 25m at NAN · Use Bonvoy lounge or dine at airport</div>
+    <div class="flight-row">
+      <div class="airline-logo">✈️</div>
+      <div class="flight-main">
+        <div class="flight-route">NAN → LAX &nbsp;<span style="font-weight:300;font-size:12px;color:var(--muted)">Nadi → Los Angeles</span></div>
+        <div class="flight-detail">Fiji Airways FJ 810 · Airbus A350-900 · Economy · Non-Stop · 10h 20m<br>Travelers: Krishna · Vibha · Navya (BT86OL) + Neha (BTJ39U)</div>
+      </div>
+      <div class="flight-right">
+        <div class="flight-conf">BT86OL / BTJ39U</div>
+        <div class="flight-time">Dep 9:40 PM · Arr 12:00 PM (same day)</div>
+      </div>
+    </div>
+    <div class="connection-note">⏳ ~5h 15m layover at LAX</div>
+    <div class="flight-row">
+      <div class="airline-logo">✈️</div>
+      <div class="flight-main">
+        <div class="flight-route">LAX → SEA &nbsp;<span style="font-weight:300;font-size:12px;color:var(--muted)">Los Angeles → Seattle</span></div>
+        <div class="flight-detail">Alaska Airlines AS 1301 · Boeing 737-900 · Economy · Non-Stop · 2h 50m<br>Travelers: Krishna · Vibha · Navya · <span style="color:var(--muted)">(Neha stays in LA)</span></div>
+      </div>
+      <div class="flight-right">
+        <div class="flight-conf">OPNYIG</div>
+        <div class="flight-time">Dep 5:15 PM · Arr 8:05 PM</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ITINERARY -->
+<section class="section" id="itinerary">
+  <div class="reveal">
+    <div class="section-eyebrow">Day-by-Day</div>
+    <h2 class="section-title">Full trip itinerary</h2>
+    <p class="section-lead">Confirmed items in green. Suggested additions in gold. Items that need booking flagged in amber.</p>
+    <div class="legend">
+      <div class="leg-item"><div class="leg-dot" style="background:var(--palm)"></div> Confirmed</div>
+      <div class="leg-item"><div class="leg-dot" style="background:var(--gold)"></div> Suggested</div>
+      <div class="leg-item"><div class="leg-dot" style="background:var(--warn)"></div> Needs booking / action</div>
+    </div>
+  </div>
+
+  <div class="timeline">
+
+    <!-- Day 1 -->
+    <div class="t-day confirmed reveal">
+      <div class="t-card confirmed">
+        <div class="t-date">Day 1 · Sunday, December 20</div>
+        <div class="t-title">Depart Seattle ✈️</div>
+        <ul class="t-items">
+          <li class="t-item conf"><span class="ti-time">2:30pm</span><span class="ti-text"><span class="status-dot dot-conf"></span>Delta DL 2830 — SEA → LAX (Krishna, Vibha, Navya) · 2h 41m <span class="t-conf">JMVGHU</span></span></li>
+          <li class="t-item conf"><span class="ti-time">5:11pm</span><span class="ti-text"><span class="status-dot dot-conf"></span>Arrive LAX · Neha joins the group</span></li>
+          <li class="t-item suggest"><span class="ti-time">~6pm</span><span class="ti-text"><span class="status-dot dot-suggest"></span><b>Suggested:</b> Centurion Lounge or SkyTeam lounge at LAX (Amex Plat access) during 5h layover</span></li>
+          <li class="t-item conf"><span class="ti-time">10:35pm</span><span class="ti-text"><span class="status-dot dot-conf"></span>Fiji Airways FJ 811 — LAX → NAN (all 4 adults) · 11h 25m · A350-900 <span class="t-conf">BT86OL / BTJ39U</span></span></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Day 2 -->
+    <div class="t-day confirmed reveal">
+      <div class="t-card confirmed">
+        <div class="t-date">Day 2 · Tuesday, December 22 (cross dateline — Dec 21 skipped)</div>
+        <div class="t-title">Arrive Nadi → Momi Bay 🌊</div>
+        <ul class="t-items">
+          <li class="t-item conf"><span class="ti-time">6:00am</span><span class="ti-text"><span class="status-dot dot-conf"></span>Land at Nadi International (NAN) · Fiji time</span></li>
+          <li class="t-item warn"><span class="ti-time">~7:00am</span><span class="ti-text"><span class="status-dot dot-warn"></span><b>⚠️ Book now:</b> Private transfer NAN → Fiji Marriott Momi Bay (~45 min, ~$80–120 USD) · early morning pickup needed</span></li>
+          <li class="t-item suggest"><span class="ti-time">~8:00am</span><span class="ti-text"><span class="status-dot dot-suggest"></span>Arrive Momi Bay · early check-in requested — confirm directly with resort (early arrival 6am noted on booking)</span></li>
+          <li class="t-item suggest"><span class="ti-time">~10am</span><span class="ti-text"><span class="status-dot dot-suggest"></span>Settle in · Rest · Breakfast at resort · First look at the overwater bure</span></li>
+          <li class="t-item suggest"><span class="ti-time">Afternoon</span><span class="ti-text"><span class="status-dot dot-suggest"></span>Snorkel from the overwater bure · splash in the lagoon · first Fiji sunset 🌅</span></li>
+          <li class="t-item suggest"><span class="ti-time">Evening</span><span class="ti-text"><span class="status-dot dot-suggest"></span>Welcome dinner at Fish Bar (fresh seafood) or Goji Kitchen &amp; Bar</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Day 3 -->
+    <div class="t-day gap reveal">
+      <div class="t-card gap">
+        <div class="t-date">Day 3 · Wednesday, December 23</div>
+        <div class="t-title">Full Day — Momi Bay Resort 🐠</div>
+        <ul class="t-items">
+          <li class="t-item conf"><span class="ti-time">Morning</span><span class="ti-text"><span class="status-dot dot-conf"></span>Breakfast from your overwater bure balcony · watch fish through the glass floor</span></li>
+          <li class="t-item warn"><span class="ti-time">~9:00am</span><span class="ti-text"><span class="status-dot dot-warn"></span><b>⚠️ Book:</b> Snorkel / glass-bottom boat tour at Momi Bay or nearby reef (<a href="https://www.marriott.com/en-us/hotels/nanmc-fiji-marriott-resort-momi-bay/experiences/" target="_blank" rel="noopener" style="color:var(--lagoon)">book via resort</a>)</span></li>
+          <li class="t-item suggest"><span class="ti-time">Afternoon</span><span class="ti-text"><span class="status-dot dot-suggest"></span>Quan Spa — warm seashell massage or couples treatment (book 24h ahead)</span></li>
+          <li class="t-item suggest"><span class="ti-time">~3:00pm</span><span class="ti-text"><span class="status-dot dot-suggest"></span>Boat ride to watch surfers at Cloudbreak (20 min from resort) — iconic surf break viewable from charter</span></li>
+          <li class="t-item suggest"><span class="ti-time">Evening</span><span class="ti-text"><span class="status-dot dot-suggest"></span>Christmas Eve-eve dinner · request a private overwater dining setup from resort</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Day 4 -->
+    <div class="t-day christmas reveal">
+      <div class="t-card christmas">
+        <div class="t-date">Day 4 · Thursday, December 24 — Christmas Eve 🎄</div>
+        <div class="t-title t-title-xmas">Momi Bay → Taveuni Island ✈️ 🌺</div>
+        <ul class="t-items">
+          <li class="t-item conf"><span class="ti-time">11:00am</span><span class="ti-text"><span class="status-dot dot-conf"></span>Check-out Fiji Marriott Resort Momi Bay</span></li>
+          <li class="t-item warn"><span class="ti-time">~11:30am</span><span class="ti-text"><span class="status-dot dot-warn"></span><b>⚠️ Book now:</b> Transfer Momi Bay → NAN airport (45 min). Need to arrive NAN by ~12:30 PM for 2:10 PM Fiji Link flight · pack light! (10 kg per person on the prop)</span></li>
+          <li class="t-item suggest"><span class="ti-time">~12:30pm</span><span class="ti-text"><span class="status-dot dot-suggest"></span>Check in at NAN for Fiji Link · use the Marriott Bonvoy lounge if available</span></li>
+          <li class="t-item conf"><span class="ti-time">2:10pm</span><span class="ti-text"><span class="status-dot dot-conf"></span>Fiji Airways FJ 127 (Fiji Link) — NAN → TVU (Matei, Taveuni) · 1h 20m <span class="t-conf">C7QWUP</span><br><small style="color:var(--coral)">DHC-4 Caribou turboprop · max 10 kg per person including carry-on</small></span></li>
+          <li class="t-item conf"><span class="ti-time">3:30pm</span><span class="ti-text"><span class="status-dot dot-conf"></span>Arrive Matei Airport (TVU) · Resort transfer (~10 min) — contact Storm: <a href="mailto:fom@taveuniislandresort.com" style="color:var(--lagoon)">fom@taveuniislandresort.com</a></span></li>
+          <li class="t-item conf"><span class="ti-time">~3:45pm</span><span class="ti-text"><span class="status-dot dot-conf"></span>Check-in Taveuni Island Resort &amp; Spa · Luxury Oceanfront Villas · 2 rooms (14-year-old confirmed ✓)</span></li>
+          <li class="t-item suggest"><span class="ti-time">Evening</span><span class="ti-text"><span class="status-dot dot-suggest"></span>🎄 Christmas Eve at Taveuni · Request special festive dinner · watch stars on the cliff over the ocean</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Day 5 -->
+    <div class="t-day christmas reveal">
+      <div class="t-card christmas">
+        <div class="t-date">Day 5 · Friday, December 25 — Christmas Day 🎁</div>
+        <div class="t-title t-title-xmas">Christmas in Fiji 🌺🎄</div>
+        <ul class="t-items">
+          <li class="t-item suggest"><span class="ti-time">Morning</span><span class="ti-text"><span class="status-dot dot-suggest"></span>Sunrise over the Pacific from your oceanfront villa · coffee on the cliff deck · exchange gifts</span></li>
+          <li class="t-item warn"><span class="ti-time">~9:00am</span><span class="ti-text"><span class="status-dot dot-warn"></span><b>⚠️ Pre-book:</b> Guided Rainbow Reef snorkel tour — the Somosomo Strait has one of the world's best soft coral gardens (<a href="https://www.taveuniislandresort.com/" target="_blank" rel="noopener" style="color:var(--lagoon)">ask concierge</a>)</span></li>
+          <li class="t-item suggest"><span class="ti-time">Afternoon</span><span class="ti-text"><span class="status-dot dot-suggest"></span>Kayaking · paddleboarding in the bay · spa time</span></li>
+          <li class="t-item suggest"><span class="ti-time">Evening</span><span class="ti-text"><span class="status-dot dot-suggest"></span>🎄 Special Christmas dinner · request lovo feast (Fijian earth oven) or resort chef's table</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Day 6 -->
+    <div class="t-day gap reveal">
+      <div class="t-card gap">
+        <div class="t-date">Day 6 · Saturday, December 26</div>
+        <div class="t-title">Rainbow Reef Day 🤿</div>
+        <ul class="t-items">
+          <li class="t-item warn"><span class="ti-time">Morning</span><span class="ti-text"><span class="status-dot dot-warn"></span><b>⚠️ Book:</b> Dive or guided snorkel at the Rainbow Reef / Somosomo Strait — world-class soft coral (resort arranges, ~$50–150 pp) · Great Bligh Water nearby</span></li>
+          <li class="t-item suggest"><span class="ti-time">Midday</span><span class="ti-text"><span class="status-dot dot-suggest"></span>Picnic lunch on the boat or back at the resort</span></li>
+          <li class="t-item suggest"><span class="ti-time">Afternoon</span><span class="ti-text"><span class="status-dot dot-suggest"></span>Bouma National Heritage Park — Tavoro Waterfalls hike (~1.5h, gentle trail; teen-friendly)</span></li>
+          <li class="t-item suggest"><span class="ti-time">Evening</span><span class="ti-text"><span class="status-dot dot-suggest"></span>Sundowner cocktails on the clifftop deck · kava ceremony with local villagers (ask concierge)</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Day 7 -->
+    <div class="t-day gap reveal">
+      <div class="t-card gap">
+        <div class="t-date">Day 7 · Sunday, December 27</div>
+        <div class="t-title">Village &amp; Coast 🌿</div>
+        <ul class="t-items">
+          <li class="t-item suggest"><span class="ti-time">Morning</span><span class="ti-text"><span class="status-dot dot-suggest"></span>Lavena Coastal Walk — 8 km rainforest trail to a waterfall &amp; river swim (moderate; teen-friendly, ~3h)</span></li>
+          <li class="t-item suggest"><span class="ti-time">Midday</span><span class="ti-text"><span class="status-dot dot-suggest"></span>Traditional Fijian village visit — Waitabu Marine Reserve community-run snorkel tour</span></li>
+          <li class="t-item suggest"><span class="ti-time">Afternoon</span><span class="ti-text"><span class="status-dot dot-suggest"></span>Resort pool · spa · rest · reading on the villa deck</span></li>
+          <li class="t-item suggest"><span class="ti-time">Evening</span><span class="ti-text"><span class="status-dot dot-suggest"></span>Casual dinner · star-gazing from the cliff (Taveuni has minimal light pollution — exceptional)</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Day 8 -->
+    <div class="t-day gap reveal">
+      <div class="t-card gap">
+        <div class="t-date">Day 8 · Monday, December 28</div>
+        <div class="t-title">Final Full Day — Taveuni 🌴</div>
+        <ul class="t-items">
+          <li class="t-item suggest"><span class="ti-time">Morning</span><span class="ti-text"><span class="status-dot dot-suggest"></span>One last dive or snorkel at the Rainbow Reef · morning boat charter (~$80 pp)</span></li>
+          <li class="t-item suggest"><span class="ti-time">Midday</span><span class="ti-text"><span class="status-dot dot-suggest"></span>Pack and consolidate bags for the 10kg turboprop limit tomorrow · store overflow with resort</span></li>
+          <li class="t-item suggest"><span class="ti-time">Afternoon</span><span class="ti-text"><span class="status-dot dot-suggest"></span>Leisurely beach time · collect sea-glass · final villa photos</span></li>
+          <li class="t-item suggest"><span class="ti-time">Evening</span><span class="ti-text"><span class="status-dot dot-suggest"></span>🌺 Farewell Taveuni dinner — request a special spread from the resort chef</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Day 9 -->
+    <div class="t-day confirmed reveal">
+      <div class="t-card confirmed">
+        <div class="t-date">Day 9 · Tuesday, December 29</div>
+        <div class="t-title">Depart Taveuni → Home ✈️</div>
+        <ul class="t-items">
+          <li class="t-item conf"><span class="ti-time">11:00am</span><span class="ti-text"><span class="status-dot dot-conf"></span>Check-out Taveuni Island Resort &amp; Spa · transfer to Matei Airport (~10 min)</span></li>
+          <li class="t-item conf"><span class="ti-time">3:55pm</span><span class="ti-text"><span class="status-dot dot-conf"></span>Fiji Airways FJ 128 (Fiji Link) — TVU → NAN · 1h 20m <span class="t-conf">C7QWUP</span></span></li>
+          <li class="t-item conf"><span class="ti-time">5:15pm</span><span class="ti-text"><span class="status-dot dot-conf"></span>Arrive NAN · ~4h 25m to connect</span></li>
+          <li class="t-item suggest"><span class="ti-time">~6:00pm</span><span class="ti-text"><span class="status-dot dot-suggest"></span>NAN dinner · Marriott Bonvoy Lounge at Nadi Airport (free for Bonvoy Gold members)</span></li>
+          <li class="t-item conf"><span class="ti-time">9:40pm</span><span class="ti-text"><span class="status-dot dot-conf"></span>Fiji Airways FJ 810 — NAN → LAX · 10h 20m overnight <span class="t-conf">BT86OL / BTJ39U</span></span></li>
+          <li class="t-item conf"><span class="ti-time">12:00pm</span><span class="ti-text"><span class="status-dot dot-conf"></span>Arrive LAX (same date — crossing dateline eastward gains a day)</span></li>
+          <li class="t-item suggest"><span class="ti-time">~1:00pm</span><span class="ti-text"><span class="status-dot dot-suggest"></span>Centurion Lounge LAX (Amex Plat) during 5h+ layover · Neha departs here</span></li>
+          <li class="t-item conf"><span class="ti-time">5:15pm</span><span class="ti-text"><span class="status-dot dot-conf"></span>Alaska AS 1301 — LAX → SEA · 2h 50m (Krishna, Vibha, Navya) <span class="t-conf">OPNYIG</span></span></li>
+          <li class="t-item conf"><span class="ti-time">8:05pm</span><span class="ti-text"><span class="status-dot dot-conf"></span>🏠 Home — Seattle-Tacoma</span></li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- GAPS & TIPS -->
+<section class="section bg-sand" id="gaps">
+  <div class="reveal">
+    <div class="section-eyebrow">Action Items</div>
+    <h2 class="section-title">What still needs booking</h2>
+    <p class="section-lead">Your flights and hotels are locked in. Here's the open list — in priority order — to complete the trip.</p>
+  </div>
+
+  <div class="reveal">
+    <ul class="gap-list">
+      <li class="gap-item">
+        <div><b>NAN → Momi Bay transfer (Dec 22, 6 AM)</b><br>Landing at 6am with a 3pm check-in makes this especially important to pre-book. Expect $80–120 USD private van (~45 min). Ask the Marriott concierge or book via <a href="https://www.klook.com/en-US/activity/fiji-airport-transfer/" target="_blank" rel="noopener" style="color:var(--lagoon)">Klook</a> or <a href="https://www.fiji.intercontinental.com/" target="_blank" rel="noopener" style="color:var(--lagoon)">directly with the resort</a>.</div>
+      </li>
+      <li class="gap-item">
+        <div><b>Momi Bay → NAN transfer (Dec 24, ~11:30 AM)</b><br>Check-out 11am, flight 2:10 PM — need to leave by ~11:30am. Same ~$80–120, ~45 min. Confirm with Marriott bell desk on arrival.</div>
+      </li>
+      <li class="gap-item">
+        <div><b>Fiji Link luggage strategy — 10 kg per person, 5 travelers</b><br>The DHC-4 Caribou (NAN↔TVU) has a strict 10 kg limit including carry-on. You cannot exceed it. Plan: pack a dedicated 7-night Taveuni bag per person (≤10kg), and check heavier main luggage at NAN into airport storage (FJD ~20–30/day). The resort can also receive a courier shipment of items you don't need for the prop leg. <b>Book luggage storage at NAN in advance.</b></div>
+      </li>
+      <li class="gap-item">
+        <div><b>Snorkel / dive tours at Momi Bay (Dec 22–24)</b><br>The Marriott Momi Bay has an activities desk — book the reef snorkel or glass-bottom boat tour as soon as you check in, or email the resort before arrival. Cloudbreak surf boat trip (~FJD 200/boat) is a great option for non-surfers to spectate.</div>
+      </li>
+      <li class="gap-item">
+        <div><b>Rainbow Reef tours at Taveuni (Dec 25–28)</b><br>Email Taveuni Island Resort (Storm at fom@taveuniislandresort.com) now to reserve guided snorkel/dive days on the Somosomo Strait, Lavena Coastal Walk transport, and the Bouma waterfalls visit. These fill up fast over Christmas week.</div>
+      </li>
+      <li class="gap-item">
+        <div><b>Christmas Day &amp; Christmas Eve special dining</b><br>Request a lovo feast (traditional Fijian earth oven banquet) from Taveuni Island Resort for Dec 24 or 25. This needs 48–72h notice. Contact Storm now to secure it.</div>
+      </li>
+    </ul>
+
+    <div style="margin-top:20px">
+      <ul class="gap-list" style="list-style:none">
+        <li class="suggest-item"><b>Amex Platinum Lounge access:</b> Use the Global Lounge Collection at LAX (Centurion Lounge in Terminal 4 — open until midnight) during both the outbound and return layovers. Brings hot food, showers, and bar access for the group during 5h+ waits.</li>
+        <li class="suggest-item"><b>Marriott Bonvoy Gold perks at Momi Bay:</b> Request early check-in (already noted on booking), 2 PM late checkout on Dec 24 (may be denied due to flight timing but worth asking), and the Bonvoy lounge access at Nadi Airport on both Dec 22 and Dec 29.</li>
+        <li class="suggest-item"><b>Cancellation deadline — IMPORTANT:</b> Both Taveuni and Momi Bay go 100% non-refundable after <b>December 10, 2026</b>. If anything changes with the trip, act before that date.</li>
+        <li class="suggest-item"><b>Taveuni airport transfer:</b> The special request is on the booking but not confirmed. Email Storm directly to arrange a resort vehicle to meet FJ 127 on Dec 24 at ~3:30 PM at Matei airport. It's ~10 min from the resort.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- COST SUMMARY -->
+<section class="section" id="costs">
+  <div class="reveal">
+    <div class="section-eyebrow">What's Paid</div>
+    <h2 class="section-title">Confirmed spend</h2>
+    <p class="section-lead">All booked and charged via American Express Travel (Account ending 1001). All amounts in USD.</p>
+  </div>
+  <div class="reveal" style="overflow-x:auto">
+    <table class="cost-table">
+      <thead><tr><th>Booking</th><th>What</th><th>Dates</th><th>Conf #</th><th style="text-align:right">Cost (USD)</th></tr></thead>
+      <tbody>
+        <tr><td>ZO-AX1055-36589</td><td>Flights: SEA→LAX→NAN→LAX→SEA (Krishna, Vibha, Navya)</td><td>Dec 20–29</td><td class="conf-mono">JMVGHU · BT86OL · OPNYIG</td><td style="text-align:right">$4,157.79</td></tr>
+        <tr><td>ZO-AX1055-37282</td><td>Flights: LAX→NAN→LAX (Neha)</td><td>Dec 20–29</td><td class="conf-mono">BTJ39U</td><td style="text-align:right">$1,196.33</td></tr>
+        <tr><td>ZO-AX1055-50073</td><td>Flights: NAN→TVU→NAN (all 4 adults)</td><td>Dec 24 + 29</td><td class="conf-mono">C7QWUP</td><td style="text-align:right">$1,690.40</td></tr>
+        <tr><td>ZO-AX1053-64476</td><td>Momi Bay: Over Water Bure, 1 King (2 adults)</td><td>Dec 22–24</td><td class="conf-mono">7ABE06F9</td><td style="text-align:right">$1,930.85</td></tr>
+        <tr><td>ZO-AX1055-35679</td><td>Momi Bay: Room, 2 Double Beds, Lagoon View (4 guests)</td><td>Dec 22–24</td><td class="conf-mono">9093134113790</td><td style="text-align:right">$1,034.10</td></tr>
+        <tr><td>ZO-AX1055-35517</td><td>Taveuni Island Resort: 2× Luxury Oceanfront Villa (5 nights)</td><td>Dec 24–29</td><td class="conf-mono">9093134012748</td><td style="text-align:right">$6,914.50</td></tr>
+        <tr class="total"><td colspan="4">Total Confirmed</td><td style="text-align:right">$16,923.97</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="alert-box info reveal" style="margin-top:18px">
+    <b>Not yet in this total:</b> airport transfers (~$200–300 total), snorkel/activity tours (~$500–1,000), dining at resort restaurants (~$800–1,500), NAN luggage storage ($50–80), and tips. Budget an additional <b>~$2,000–3,000</b> for the trip to be complete.
+  </div>
+</section>
+
+<!-- CONTACTS -->
+<section class="section bg-teal" id="contacts">
+  <div class="reveal">
+    <div class="section-eyebrow">Key Contacts</div>
+    <h2 class="section-title">Contacts &amp; important numbers</h2>
+  </div>
+  <div class="contacts-grid reveal">
+    <div class="contact-card">
+      <div class="cn">Taveuni Island Resort &amp; Spa</div>
+      <div class="cd">Front Office Manager: Storm Goulding<br><a href="mailto:fom@taveuniislandresort.com">fom@taveuniislandresort.com</a><br>WhatsApp: +679 9232000<br>Phone: +679-8880441<br><small>Contact Storm for: transfer, activities, Christmas dinner, lovo</small></div>
+    </div>
+    <div class="contact-card">
+      <div class="cn">Fiji Marriott Resort Momi Bay</div>
+      <div class="cd">Momi Bay, Fiji<br>Phone: +679-6707000<br><a href="https://www.marriott.com/en-us/hotels/nanmc-fiji-marriott-resort-momi-bay/overview/" target="_blank" rel="noopener">marriott.com</a><br><small>Contact for: early check-in, reef tours, Cloudbreak boat, late checkout</small></div>
+    </div>
+    <div class="contact-card">
+      <div class="cn">American Express Travel</div>
+      <div class="cd">Account: XXXX-1001<br>Trip management: <a href="https://www.americanexpress.com/en-us/travel/manage-trips/" target="_blank" rel="noopener">Manage My Trips</a><br><small>Cancel deadline: <b>Dec 10, 2026</b> (both hotels go 100% non-refundable)</small></div>
+    </div>
+    <div class="contact-card">
+      <div class="cn">Fiji Airways / Fiji Link</div>
+      <div class="cd">Main flights: FJ 811 / FJ 810<br>Taveuni prop: FJ 127 / FJ 128<br>Phone: <a href="tel:+6796720888">+679 672 0888</a><br><a href="https://www.fijiairways.com" target="_blank" rel="noopener">fijiairways.com</a></div>
+    </div>
+    <div class="contact-card">
+      <div class="cn">Amex Platinum Lounge — LAX</div>
+      <div class="cd">Centurion Lounge, Terminal 4<br>Open: Daily until midnight<br>Access for all Platinum Card holders<br><small>Use on both outbound and return LAX layovers</small></div>
+    </div>
+    <div class="contact-card">
+      <div class="cn">Fiji Emergency / Tourism</div>
+      <div class="cd">Emergency: 911<br>Tourism Fiji: <a href="https://www.fiji.travel" target="_blank" rel="noopener">fiji.travel</a><br>US Embassy Fiji: <a href="tel:+6793314466">+679 331 4466</a><br>Travel Insurance: recommended before Dec 10</div>
+    </div>
+  </div>
+
+  <div class="alert-box warn reveal" style="margin-top:24px">
+    <b>🧳 Fiji Link Luggage Reminder:</b> The DHC-4 Caribou turboprop (FJ 127/128 — NAN ↔ TVU) has a <b>strict 10 kg total limit per person</b> (carry-on included). With 5 travelers that's a maximum of 50 kg for the entire group. Pack a dedicated, light Taveuni bag. Store heavier main luggage in NAN airport storage or at Momi Bay before flying to Taveuni.
+  </div>
+</section>
+
+<footer>
+  <p>Fiji Trip Itinerary · Kashyap Family · December 20–29, 2026</p>
+  <p>Built from your Gmail confirmations · American Express Travel · All amounts USD</p>
+  <p style="margin-top:8px;opacity:.6">🌺 Bula Vinaka — enjoy the journey</p>
+</footer>
+
+<script>
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')}),{threshold:.06});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
